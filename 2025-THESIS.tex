@@ -1,0 +1,50 @@
+\documentclass[a4paper,
+12pt,
+oneside,
+parskip=half,
+numbers=noenddot,
+toc=bibliographynumbered,
+toc=listofnumbered]{scrbook}
+%b5paper
+\input{files/packages}
+\input{files/commands}
+
+%\pdfcompresslevel0\textbf{\sqrt{}}
+\begin{document}
+	
+\input{files/title_page}{}
+\author
+\let\cleardoublepage\clearpage %
+\frontmatter\pagenumbering{Roman}\label{key}
+\input{files/authorship}
+\input{files/abstract} 
+\input{files/dedication}
+\input{files/acknow} 
+
+\dominitoc
+\dominilof
+\dominilot
+\tableofcontents
+\input{files/symbols} % Include the glossary definitions
+\robustify{\gls}
+%\adjustmtc
+\listoffigures
+\listoftables
+\addtocounter{mtc}{2}% manual offset
+\mainmatter
+
+\setcounter{mtc}{8}
+\input{files/chapter-1} %physical Background
+\input{files/chapter-2} %optical techniques
+\input{files/chapter-3} %experimental results
+
+%%
+\appendix%
+\input{files/appendix-1} 
+
+%\footnotesize
+\nocite{*}
+\bibliographystyle{abbrv}
+\bibliography{files/references} % Reference bib-library file
+
+\end{document}
